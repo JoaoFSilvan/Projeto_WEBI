@@ -1,5 +1,5 @@
 from rest_framework.routers import DefaultRouter
-from .views import ProdutoViewSet, AvaliacaoViewSet
+from .views import ProdutoViewSet, AvaliacaoViewSet, HistoricoAvaliacaoViewSet
 from django.urls import path
 from rest_framework_simplejwt.views import (
     TokenObtainPairView,
@@ -18,6 +18,12 @@ router.register(
     r'avaliacoes',
     AvaliacaoViewSet,
     basename='avaliacao'
+)
+
+router.register(
+    r'historico-avaliacoes',
+    HistoricoAvaliacaoViewSet,
+    basename='historico-avaliacao'
 )
 
 urlpatterns = [
